@@ -6,3 +6,4 @@
  */
 
 $sites['ibase.ddev.site'] = 'ibase';
+$sites['ibase.dyss.net'] = 'ibase';

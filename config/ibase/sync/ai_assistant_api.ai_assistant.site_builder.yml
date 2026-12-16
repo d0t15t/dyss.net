@@ -19,8 +19,8 @@ specific_error_messages:
   AiQuotaException: ''
   AiSetupFailureException: ''
   AiRequestErrorException: ''
-llm_provider: openai
-llm_model: gpt-5.2
+llm_provider: anthropic
+llm_model: claude-sonnet-5
 llm_configuration:
   max_completion_tokens: 4096
   reasoning_effort: medium

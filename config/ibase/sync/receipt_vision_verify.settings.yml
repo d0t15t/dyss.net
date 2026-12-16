@@ -1,8 +1,8 @@
 _core:
   default_config_hash: A2SQzXkR9e5HGLlLSQQ2BE7HJypkQSin0aaYahF1o1A
 enabled: true
-ai_provider: openai
-ai_model: gpt-4.1-mini
+ai_provider: anthropic
+ai_model: claude-sonnet-5
 auto_approve_threshold: 95
 image_dpi: 200
 field_weights:

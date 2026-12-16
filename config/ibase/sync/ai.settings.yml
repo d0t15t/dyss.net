@@ -4,35 +4,20 @@ prompt_logging: false
 prompt_logging_tags: ''
 default_providers:
   chat:
-    provider_id: openai
-    model_id: gpt-5.2
+    provider_id: anthropic
+    model_id: claude-sonnet-5
   chat_with_complex_json:
-    provider_id: openai
-    model_id: gpt-5.2
+    provider_id: anthropic
+    model_id: claude-sonnet-5
   chat_with_image_vision:
-    provider_id: openai
-    model_id: gpt-4.1-mini
+    provider_id: anthropic
+    model_id: claude-sonnet-5
   chat_with_structured_response:
-    provider_id: openai
-    model_id: gpt-5.2
+    provider_id: anthropic
+    model_id: claude-sonnet-5
   chat_with_tools:
-    provider_id: openai
-    model_id: gpt-5.2
-  embeddings:
-    provider_id: openai
-    model_id: text-embedding-3-small
-  moderation:
-    provider_id: openai
-    model_id: omni-moderation-latest
-  speech_to_text:
-    provider_id: openai
-    model_id: whisper-1
-  text_to_image:
-    provider_id: openai
-    model_id: gpt-image-1
-  text_to_speech:
-    provider_id: openai
-    model_id: tts-1-hd
+    provider_id: anthropic
+    model_id: claude-sonnet-5
 default_vdb_provider: ''
 request_timeout: 60
 allowed_hosts: {  }

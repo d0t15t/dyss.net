@@ -20,7 +20,6 @@ module:
   ai_observability: 0
   ai_provider_anthropic: 0
   ai_provider_ollama: 0
-  ai_provider_openai: 0
   ai_sanitize: 0
   ai_search: 0
   ai_vdb_provider_milvus: 0

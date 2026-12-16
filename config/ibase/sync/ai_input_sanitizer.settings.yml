@@ -1,0 +1,10 @@
+_core:
+  default_config_hash: hdxp63rFU6w_w0id3vZbWQU9VzmCpjfrgq4Frot4E4o
+detectors:
+  - email
+  - iban
+  - credit_card
+  - phone
+phone_region: DE
+action: redact
+max_length: 1000

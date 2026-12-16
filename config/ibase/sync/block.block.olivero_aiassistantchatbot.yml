@@ -27,7 +27,6 @@ settings:
   confirm_clear: false
   remember_history: true
   introduction_text: ''
-  test_questions: ''
   allowed_html: 'a b blockquote br code del em h1 h2 h3 h4 h5 h6 hr i img li ol p pre strong table tbody td th thead tr ul'
   close_on_internal_link_click: true
 visibility: {  }

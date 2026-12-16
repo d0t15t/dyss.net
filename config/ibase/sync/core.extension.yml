@@ -14,6 +14,8 @@ module:
   ai_chatlog: 0
   ai_ckeditor: 0
   ai_content_suggestions: 0
+  ai_input_sanitizer: 0
+  ai_input_sanitizer_assistant_ui: 0
   ai_insights: 0
   ai_insights_alerts: 0
   ai_insights_topics: 0
@@ -54,6 +56,8 @@ module:
   insurance_records_ai: 0
   insurance_records_migrate: 0
   key: 0
+  key_audit: 0
+  key_status: 0
   language: 0
   link: 0
   logger: 0

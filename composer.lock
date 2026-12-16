@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "97325e1baacdfc2c5fcc6f32d811087c",
+    "content-hash": "a02b4dc9905170a332cbbd0448cbd7be",
     "packages": [
         {
             "name": "adhocore/json-fixer",
@@ -1978,31 +1978,37 @@
         },
         {
             "name": "drupal/ai_assistant_ui",
-            "version": "1.0.0-beta1",
+            "version": "1.0.0-rc6",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/ai_assistant_ui.git",
-                "reference": "1.0.0-beta1"
+                "reference": "1.0.0-rc6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/ai_assistant_ui-1.0.0-beta1.zip",
-                "reference": "1.0.0-beta1",
-                "shasum": "8e99816ae97865a87a315da52dacb304dcaba889"
+                "url": "https://ftp.drupal.org/files/projects/ai_assistant_ui-1.0.0-rc6.zip",
+                "reference": "1.0.0-rc6",
+                "shasum": "17b642a771ae939d1ec039188b4ca4cc24d9306a"
             },
             "require": {
                 "drupal/ai": "^1.0",
                 "drupal/ai_assistant_api": "*",
                 "drupal/core": "^10.4 || ^11 || ^12"
             },
+            "require-dev": {
+                "drupal/ai_chatlog": "^1.0@RC",
+                "drupal/ai_search": "^1.3@alpha"
+            },
             "suggest": {
+                "drupal/ai_chatlog": "Records assistant conversations, including answer source replies and answers given without the provider.",
+                "drupal/ai_search": "Required by the AI Assistant UI Search Index sub-module, which answers with one search and one LLM call.",
                 "league/commonmark": "Renders Markdown in assistant responses as HTML. Without it, responses are shown as plain text."
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "1.0.0-beta1",
-                    "datestamp": "1791854448",
+                    "version": "1.0.0-rc6",
+                    "datestamp": "1796652501",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Project has not opted into security advisory coverage!"
@@ -2017,25 +2023,32 @@
                 {
                     "name": "d0t15t",
                     "homepage": "https://www.drupal.org/user/132353"
-                },
-                {
-                    "name": "j.bischop",
-                    "homepage": "https://www.drupal.org/user/3730588"
                 }
             ],
-            "description": "A block with a chatbot that's compatible with the AI module.",
+            "description": "Chatbot, AI search blocks and Views answer areas for assistants built with Drupal AI.",
             "homepage": "https://www.drupal.org/project/ai_assistant_ui",
+            "keywords": [
+                "Actively maintained",
+                "Integrations"
+            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/ai_assistant_ui"
-            }
+            },
+            "published-time": "2026-12-07T14:08:01+00:00"
         },
         {
             "name": "drupal/ai_chatlog",
-            "version": "dev-1.0.x",
+            "version": "1.0.0-rc1",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/ai_chatlog.git",
-                "reference": "f58c9b6006d80560477bb792bfad56202d8a1341"
+                "reference": "1.0.0-rc1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/ai_chatlog-1.0.0-rc1.zip",
+                "reference": "1.0.0-rc1",
+                "shasum": "2ed104a5612fd242dc94da12bc82f4d351e00cb2"
             },
             "require": {
                 "drupal/ai": "^1.0",
@@ -2049,12 +2062,9 @@
             },
             "type": "drupal-module",
             "extra": {
-                "branch-alias": {
-                    "dev-1.0.x": "1.0.x-dev"
-                },
                 "drupal": {
-                    "version": "1.0.0-rc1+0-dev",
-                    "datestamp": "1793713985",
+                    "version": "1.0.0-rc1",
+                    "datestamp": "1793714782",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Project has not opted into security advisory coverage!"
@@ -2073,9 +2083,14 @@
             ],
             "description": "Records and browses AI assistant conversations in owned storage.",
             "homepage": "https://www.drupal.org/project/ai_chatlog",
+            "keywords": [
+                "Actively maintained",
+                "Artificial Intelligence (AI)"
+            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/ai_chatlog"
-            }
+            },
+            "published-time": "2026-11-03T14:06:01+00:00"
         },
         {
             "name": "drupal/ai_content_suggestions",
@@ -2140,12 +2155,77 @@
             }
         },
         {
+            "name": "drupal/ai_input_sanitizer",
+            "version": "1.0.0-rc2",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/ai_input_sanitizer.git",
+                "reference": "1.0.0-rc2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/ai_input_sanitizer-1.0.0-rc2.zip",
+                "reference": "1.0.0-rc2",
+                "shasum": "9f2e15e6195c0b589cd580d1693bef071513a920"
+            },
+            "require": {
+                "drupal/core": "^10.4 || ^11",
+                "giggsey/libphonenumber-for-php": "^9.0",
+                "php": ">=8.1"
+            },
+            "require-dev": {
+                "drupal/ai": ">=1.5, <2.0",
+                "drupal/ai_assistant_ui": "^1.0.0-rc5"
+            },
+            "suggest": {
+                "drupal/ai": "AI 1.5.x is required by the optional Guardrails integration.",
+                "drupal/ai_assistant_ui": "AI Assistant UI 1.0.0-rc5 or later is required by the optional early input-preparation integration."
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.0.0-rc2",
+                    "datestamp": "1796046226",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "Project has not opted into security advisory coverage!"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "d0t15t",
+                    "homepage": "https://www.drupal.org/user/132353"
+                }
+            ],
+            "description": "Extensible local detection and redaction of sensitive identifiers in AI input.",
+            "homepage": "https://www.drupal.org/project/ai_input_sanitizer",
+            "keywords": [
+                "Actively maintained",
+                "Artificial Intelligence (AI)"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/ai_input_sanitizer"
+            },
+            "published-time": "2026-11-30T13:43:26+00:00"
+        },
+        {
             "name": "drupal/ai_insights",
-            "version": "dev-1.0.x",
+            "version": "1.0.0-rc2",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/ai_insights.git",
-                "reference": "fb5207e0c149c8294a1af50d836209606a9dd1a5"
+                "reference": "1.0.0-rc2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/ai_insights-1.0.0-rc2.zip",
+                "reference": "1.0.0-rc2",
+                "shasum": "82d4869f4c33762f078b71fb9d99d6235f72c8a9"
             },
             "require": {
                 "drupal/ai": "^1.0",
@@ -2159,12 +2239,9 @@
             },
             "type": "drupal-module",
             "extra": {
-                "branch-alias": {
-                    "dev-1.0.x": "1.0.x-dev"
-                },
                 "drupal": {
-                    "version": "1.0.x-dev",
-                    "datestamp": "1793715267",
+                    "version": "1.0.0-rc2",
+                    "datestamp": "1796125139",
                     "security-coverage": {
                         "status": "not-covered",
                         "message": "Project has not opted into security advisory coverage!"
@@ -2183,9 +2260,14 @@
             ],
             "description": "Analytics and notifications for AI assistant conversations: topic classification, alerting and per-model cost rollups.",
             "homepage": "https://www.drupal.org/project/ai_insights",
+            "keywords": [
+                "Actively maintained",
+                "Artificial Intelligence (AI)"
+            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/ai_insights"
-            }
+            },
+            "published-time": "2026-12-01T11:38:26+00:00"
         },
         {
             "name": "drupal/ai_logging",
@@ -3607,6 +3689,187 @@
             }
         },
         {
+            "name": "drupal/key_audit",
+            "version": "1.0.0-rc4",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/key_audit.git",
+                "reference": "1.0.0-rc4"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/key_audit-1.0.0-rc4.zip",
+                "reference": "1.0.0-rc4",
+                "shasum": "fb28bf03224736840f985fb451c2e2db9b077b36"
+            },
+            "require": {
+                "drupal/core": "^10.3 || ^11 || ^12",
+                "php": ">=8.1",
+                "symfony/yaml": "^6.4 || ^7.0 || ^8.0"
+            },
+            "require-dev": {
+                "drupal/coder": "^8.3 || ^9",
+                "drupal/key": "^1.22",
+                "drush/drush": "^12.5 || ^13 || ^14",
+                "phpstan/phpstan": "^1.12 || ^2.1",
+                "phpunit/phpunit": "^9.6 || ^10.5 || ^11.5 || ^12.5"
+            },
+            "suggest": {
+                "drupal/key": "Recommended for managing secrets; required by the optional Key Audit Fix submodule (1.22 or later in 1.x).",
+                "drush/drush": "Provides the key-audit:config and key-audit:files commands (12.5, 13.x, or 14.x; use 14.x for Drupal 12)."
+            },
+            "bin": [
+                "bin/key-audit"
+            ],
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.0.0-rc4",
+                    "datestamp": "1797254430",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "Project has not opted into security advisory coverage!"
+                    }
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Drupal\\key_audit\\": "src/",
+                    "Drupal\\key_audit_fix\\": "modules/key_audit_fix/src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Drupal\\Tests\\key_audit\\": "tests/src/"
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "scripts": {
+                "test": [
+                    "phpunit --configuration phpunit.xml.dist"
+                ],
+                "lint": [
+                    "phpcs --standard=phpcs.xml.dist"
+                ],
+                "analyse": [
+                    "phpstan analyse --configuration=phpstan.neon.dist --no-progress"
+                ]
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "d0t15t",
+                    "homepage": "https://www.drupal.org/user/132353"
+                },
+                {
+                    "name": "verfranzt",
+                    "homepage": "https://www.drupal.org/user/3720123"
+                }
+            ],
+            "description": "Read-only secret storage audits and remediation guidance for Drupal Key and project files.",
+            "homepage": "https://www.drupal.org/project/key_audit",
+            "keywords": [
+                "Drupal",
+                "audit",
+                "key",
+                "secrets",
+                "security"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/key_audit",
+                "security": "https://www.drupal.org/u/d0t15t"
+            },
+            "published-time": "2026-12-14T13:20:10+00:00"
+        },
+        {
+            "name": "drupal/key_status",
+            "version": "1.0.0-rc2",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/key_status.git",
+                "reference": "1.0.0-rc2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/key_status-1.0.0-rc2.zip",
+                "reference": "1.0.0-rc2",
+                "shasum": "711ea70bd6e03aedd008c6bd96608448365ced71"
+            },
+            "require": {
+                "drupal/core": "^10.3 || ^11 || ^12",
+                "drupal/key": "^1.22",
+                "php": ">=8.1"
+            },
+            "require-dev": {
+                "drupal/coder": "^8.3 || ^9",
+                "drush/drush": "^12.5 || ^13 || ^14",
+                "phpstan/phpstan": "^1.12 || ^2.1",
+                "phpunit/phpunit": "^9.6 || ^10.5 || ^11.5 || ^12.5"
+            },
+            "suggest": {
+                "drupal/key_audit": "Optional source of audit findings for explicitly flagging keys.",
+                "drush/drush": "Provides explicit status-management commands (12.5, 13.x, or 14.x; use 14.x for Drupal 12)."
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.0.0-rc2",
+                    "datestamp": "1795516077",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "Project has not opted into security advisory coverage!"
+                    }
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Drupal\\key_status\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Drupal\\Tests\\key_status\\": "tests/src/"
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "scripts": {
+                "test": [
+                    "phpunit --configuration phpunit.xml.dist"
+                ],
+                "lint": [
+                    "phpcs --standard=phpcs.xml.dist"
+                ],
+                "analyse": [
+                    "phpstan analyse --configuration=phpstan.neon.dist --no-progress"
+                ]
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "d0t15t",
+                    "homepage": "https://www.drupal.org/user/132353"
+                }
+            ],
+            "description": "Exposure status and remediation history for Drupal Key entities, without resolving secrets.",
+            "homepage": "https://www.drupal.org/project/key_status",
+            "keywords": [
+                "Drupal",
+                "audit",
+                "key",
+                "secrets",
+                "security"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/key_status",
+                "security": "https://www.drupal.org/u/d0t15t"
+            },
+            "published-time": "2026-11-24T10:27:36+00:00"
+        },
+        {
             "name": "drupal/llmstxt",
             "version": "1.0.0-alpha1",
             "source": {
@@ -4897,6 +5160,142 @@
                 }
             ],
             "time": "2025-03-06T22:45:56+00:00"
+        },
+        {
+            "name": "giggsey/libphonenumber-for-php",
+            "version": "9.0.45",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/giggsey/libphonenumber-for-php.git",
+                "reference": "cb0c932fea59ef8c7a9b1ccbc892a41a7c7531be"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/giggsey/libphonenumber-for-php/zipball/cb0c932fea59ef8c7a9b1ccbc892a41a7c7531be",
+                "reference": "cb0c932fea59ef8c7a9b1ccbc892a41a7c7531be",
+                "shasum": ""
+            },
+            "require": {
+                "giggsey/locale": "^2.10",
+                "php": "^8.1",
+                "symfony/polyfill-mbstring": "^1.31"
+            },
+            "replace": {
+                "giggsey/libphonenumber-for-php-lite": "self.version"
+            },
+            "require-dev": {
+                "ext-dom": "*",
+                "friendsofphp/php-cs-fixer": "^3.71",
+                "infection/infection": "^0.29|^0.31.0",
+                "nette/php-generator": "^4.1",
+                "php-coveralls/php-coveralls": "^2.7",
+                "phpstan/extension-installer": "^1.4.3",
+                "phpstan/phpstan": "^2.1.7",
+                "phpstan/phpstan-deprecation-rules": "^2.0.1",
+                "phpstan/phpstan-phpunit": "^2.0.4",
+                "phpstan/phpstan-strict-rules": "^2.0.3",
+                "phpunit/phpunit": "^10.5.45",
+                "symfony/console": "^6.4",
+                "symfony/filesystem": "^6.4",
+                "symfony/process": "^6.4"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "9.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "libphonenumber\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "Apache-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Joshua Gigg",
+                    "email": "giggsey@gmail.com",
+                    "homepage": "https://giggsey.com/"
+                }
+            ],
+            "description": "A library for parsing, formatting, storing and validating international phone numbers, a PHP Port of Google's libphonenumber.",
+            "homepage": "https://github.com/giggsey/libphonenumber-for-php",
+            "keywords": [
+                "geocoding",
+                "geolocation",
+                "libphonenumber",
+                "mobile",
+                "phonenumber",
+                "validation"
+            ],
+            "support": {
+                "issues": "https://github.com/giggsey/libphonenumber-for-php/issues",
+                "source": "https://github.com/giggsey/libphonenumber-for-php"
+            },
+            "time": "2026-12-04T12:15:06+00:00",
+            "published-time": "2026-12-04T12:17:50+00:00"
+        },
+        {
+            "name": "giggsey/locale",
+            "version": "2.10.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/giggsey/Locale.git",
+                "reference": "c13d22635eac0e51d1dcd7f09b99fd7475209a51"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/giggsey/Locale/zipball/c13d22635eac0e51d1dcd7f09b99fd7475209a51",
+                "reference": "c13d22635eac0e51d1dcd7f09b99fd7475209a51",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.1"
+            },
+            "require-dev": {
+                "ext-json": "*",
+                "friendsofphp/php-cs-fixer": "^3.66",
+                "infection/infection": "^0.29|^0.32.0",
+                "php-coveralls/php-coveralls": "^2.7",
+                "phpstan/extension-installer": "^1.4.3",
+                "phpstan/phpstan": "^2.1.7",
+                "phpstan/phpstan-deprecation-rules": "^2.0.1",
+                "phpstan/phpstan-phpunit": "^2.0.4",
+                "phpstan/phpstan-strict-rules": "^2.0.3",
+                "phpunit/phpunit": "^10.5.45",
+                "symfony/console": "^6.4",
+                "symfony/filesystem": "^6.4",
+                "symfony/finder": "^6.4",
+                "symfony/process": "^6.4",
+                "symfony/var-exporter": "^6.4"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Giggsey\\Locale\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Joshua Gigg",
+                    "email": "giggsey@gmail.com",
+                    "homepage": "https://giggsey.com/"
+                }
+            ],
+            "description": "Locale functions required by libphonenumber-for-php",
+            "support": {
+                "issues": "https://github.com/giggsey/Locale/issues",
+                "source": "https://github.com/giggsey/Locale/tree/2.10.0"
+            },
+            "time": "2026-10-22T19:31:33+00:00",
+            "published-time": "2026-10-22T19:33:04+00:00"
         },
         {
             "name": "grasmash/expander",
@@ -17065,11 +17464,14 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "drupal/ai_assistant_ui": 10,
-        "drupal/ai_chatlog": 20,
-        "drupal/ai_insights": 20,
+        "drupal/ai_assistant_ui": 5,
+        "drupal/ai_chatlog": 5,
+        "drupal/ai_input_sanitizer": 5,
+        "drupal/ai_insights": 5,
         "drupal/ai_provider_ollama": 5,
         "drupal/ai_vdb_provider_milvus": 10,
+        "drupal/key_audit": 5,
+        "drupal/key_status": 5,
         "drupal/llmstxt": 15,
         "drupal/logger": 15,
         "drupal/logger_db": 15

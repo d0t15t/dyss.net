@@ -1,0 +1,7 @@
+name: 'OCR API'
+type: module
+description: 'Provides an OCR service with a swappable provider plugin system.'
+package: Custom
+core_version_requirement: ^10 || ^11
+dependencies:
+  - drupal:file

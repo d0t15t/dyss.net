@@ -1,0 +1,7 @@
+name: 'OCR API — Tesseract Provider'
+type: module
+description: 'Tesseract OCR provider for the OCR API module.'
+package: Custom
+core_version_requirement: ^10 || ^11
+dependencies:
+  - ocr_api:ocr_api

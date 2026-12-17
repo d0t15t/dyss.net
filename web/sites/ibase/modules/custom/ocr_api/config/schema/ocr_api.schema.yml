@@ -1,0 +1,13 @@
+ocr_api.settings:
+  type: config_object
+  label: 'OCR API settings'
+  mapping:
+    provider:
+      type: string
+      label: 'Active OCR provider plugin ID'
+    provider_settings:
+      type: sequence
+      label: 'Per-provider configuration'
+      sequence:
+        type: ignore
+        label: 'Provider settings'

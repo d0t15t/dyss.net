@@ -1,0 +1,17 @@
+services:
+
+  plugin.manager.ocr_provider:
+    class: Drupal\ocr_api\OcrProviderManager
+    parent: default_plugin_manager
+
+  ocr_api:
+    class: Drupal\ocr_api\OcrService
+    arguments:
+      - '@plugin.manager.ocr_provider'
+      - '@file_system'
+      - '@config.factory'
+      - '@logger.factory'
+    public: true
+
+  # Typed alias so other modules can type-hint the interface.
+  Drupal\ocr_api\OcrServiceInterface: '@ocr_api'

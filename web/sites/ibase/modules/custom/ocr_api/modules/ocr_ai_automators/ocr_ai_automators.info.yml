@@ -1,0 +1,8 @@
+name: 'OCR AI Automators'
+type: module
+description: 'Integrates the OCR service with AI Automators, providing image-to-text automator rules.'
+package: Custom
+core_version_requirement: ^10 || ^11
+dependencies:
+  - ocr_api:ocr_api
+  - ai:ai_automators

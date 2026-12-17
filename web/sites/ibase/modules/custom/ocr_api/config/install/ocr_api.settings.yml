@@ -1,0 +1,10 @@
+# Active OCR provider plugin ID.
+provider: tesseract
+
+# Per-provider configuration passed as $configuration to createInstance().
+provider_settings:
+  tesseract:
+    # Path to the tesseract binary. 'tesseract' assumes it is on $PATH.
+    binary: tesseract
+    # Tesseract language data code(s), e.g. 'eng', 'eng+fra'.
+    language: eng

@@ -1,0 +1,50 @@
+<p>The OCR API module gives Drupal a text-extraction service that reads image and document files and returns their text content. It uses a plugin-based provider system so the underlying OCR engine can be swapped without changing any of the code that calls it. A <a href="https://tesseract-ocr.github.io/">Tesseract</a> provider is included as a separate submodule.</p>
+
+<h3 id="module-project--features">Features</h3>
+<ul>
+  <li><strong>Service API</strong> — a single <code>ocr_api</code> service (<code>OcrServiceInterface</code>) with two entry points: <code>recognizePath()</code> for absolute filesystem paths and <code>recognizeUri()</code> for Drupal stream-wrapper URIs (<code>public://</code>, <code>private://</code>, etc.).</li>
+  <li><strong>Swappable provider plugins</strong> — any module can register its own OCR back-end by dropping a class into <code>Plugin/OcrProvider/</code> and decorating it with <code>#[OcrProvider]</code>. The active provider is selected via simple config, no code change required.</li>
+  <li><strong>Tesseract provider</strong> (submodule <code>ocr_api_tesseract</code>) — uses the local <code>tesseract</code> binary. Supports any language pack Tesseract has installed and is configurable per-provider via <code>ocr_api.settings</code>.</li>
+  <li><strong>AI Automators integration</strong> (optional submodule <code>ocr_ai_automators</code>) — adds two automator rules (<em>OCR: Image / File to Text</em> and <em>OCR: Image / File to Plain Text</em>) that automatically populate <code>text_long</code> and <code>string_long</code> fields from an attached image or file field whenever a node is saved. No LLM or API key required.</li>
+</ul>
+
+<p>Use this module whenever you need to make the text inside scanned documents, receipts, photographs of signs, or any other image-based content searchable, indexable, or editable within Drupal.</p>
+
+<h3 id="module-project--post-installation">Post-Installation</h3>
+<p>After enabling <code>ocr_api</code> and <code>ocr_api_tesseract</code> there is nothing mandatory to configure — it works immediately using Tesseract with English as the default language.</p>
+<ol>
+  <li><strong>Verify the binary</strong> — confirm <code>tesseract</code> is on the server's <code>$PATH</code> (see Additional Requirements below). You can check with <code>drush ev "var_dump(\Drupal::service('ocr_api')->getProvider()->isAvailable());"</code>.</li>
+  <li><strong>Adjust settings</strong> (optional) — edit <code>ocr_api.settings</code> to point at a non-default binary path or change the Tesseract language: <code>drush cset ocr_api.settings provider_settings.tesseract.language fra+eng</code>.</li>
+  <li><strong>AI Automators integration</strong> (optional) — enable the <code>ocr_ai_automators</code> submodule, then go to <em>Structure → Content types → [your type] → Manage fields</em>, open a <code>text_long</code> or <code>string_long</code> field, and add an AI Automator rule. Choose <em>OCR: Image / File to Text</em> and set the base field to the image or file field you want to read from.</li>
+</ol>
+<p>To use the service in your own code, inject <code>\Drupal\ocr_api\OcrServiceInterface</code> or call <code>\Drupal::service(\Drupal\ocr_api\OcrServiceInterface::class)</code>.</p>
+
+<h3 id="module-project--additional-requirements">Additional Requirements</h3>
+<ul>
+  <li><strong>Tesseract OCR</strong> (required for the <code>ocr_api_tesseract</code> submodule) — a system binary, not a Composer package.
+    <ul>
+      <li>Debian/Ubuntu: <code>apt-get install tesseract-ocr tesseract-ocr-eng</code></li>
+      <li>macOS: <code>brew install tesseract</code></li>
+      <li>DDEV: add a <code>.ddev/web-build/Dockerfile</code> — see the repository for the ready-made example.</li>
+    </ul>
+  </li>
+  <li>Additional Tesseract language packs follow the pattern <code>tesseract-ocr-[lang]</code> (e.g. <code>tesseract-ocr-fra</code> for French).</li>
+  <li><strong><code>ocr_ai_automators</code> submodule only</strong>: requires the <a href="https://www.drupal.org/project/ai">AI module</a> with <code>ai_automators</code> enabled.</li>
+</ul>
+
+<h3 id="module-project--recommended-libraries">Recommended modules/libraries</h3>
+<ul>
+  <li><a href="https://www.drupal.org/project/ai">AI module</a> — enables the <code>ocr_ai_automators</code> submodule, which lets you automate field population without writing any custom code.</li>
+  <li><a href="https://www.drupal.org/project/search_api">Search API</a> — index the OCR-extracted text fields to make image content full-text searchable.</li>
+</ul>
+
+<h3 id="module-project--similar-projects">Similar projects</h3>
+<ul>
+  <li><a href="https://www.drupal.org/project/tesseract_ocr">Tesseract OCR</a> — ties OCR directly to specific field widgets and file handling. The OCR API module differs by exposing a general-purpose service and plugin system rather than a fixed field integration, making it easier to call from other modules or Rules/ECA actions.</li>
+</ul>
+
+<h3 id="module-project--support">Supporting this Module</h3>
+<p>This is a custom project module. No public funding page is available.</p>
+
+<h3 id="module-project--community-documentation">Community Documentation</h3>
+<p>No external documentation yet. The <code>README.md</code> in the repository root covers installation, the service API, provider configuration, and how to write a custom provider plugin.</p>
